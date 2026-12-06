@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" role="img" aria-label="SessionVeil terminal demo showing two-pass correlated transcript scrubbing and zero-residual post-scrub verification">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#090d12"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#1c222b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="490" rx="12" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+  <path d="M12 0 H888 A12 12 0 0 1 900 12 V38 H0 V12 A12 12 0 0 1 12 0 Z" fill="url(#hdr)"/>
+  <line x1="0" y1="38" x2="900" y2="38" stroke="#30363d" stroke-width="1"/>
+  <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="19" r="6" fill="#27c93f"/>
+  <text x="450" y="23" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">SessionVeil v0.1.0 — Structure-Preserving Transcript &amp; MCP Trace Sanitizer</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <text x="24" y="68" fill="#58a6ff" font-weight="700">$</text>
+    <text x="40" y="68" fill="#e6edf3">sessionveil scrub session.jsonl -o session.veiled.jsonl --env-file .env</text>
+
+    <rect x="24" y="84" width="852" height="104" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="38" y="108" fill="#e6edf3" font-weight="700">Sanitized session.jsonl -&gt; session.veiled.jsonl  (claude-jsonl, 1:1 line parity)</text>
+    <text x="38" y="130" fill="#ffa657">Redacted 15 finding(s) across 8 unique secret(s) (1 correlated prose echo)</text>
+    <text x="38" y="152" fill="#8b949e">Pseudonyms:</text>
+    <text x="134" y="152" fill="#79c0ff">«SV:URI_PASSWORD#84a1c0»</text>
+    <text x="334" y="152" fill="#8b949e">·</text>
+    <text x="350" y="152" fill="#79c0ff">«SV:OPENAI_KEY#4d137f»</text>
+    <text x="534" y="152" fill="#8b949e">·</text>
+    <text x="550" y="152" fill="#79c0ff">«SV:ENV_SEED#9b2e11»</text>
+    <text x="38" y="174" fill="#3fb950" font-weight="700">Verification: PASSED</text>
+    <text x="202" y="174" fill="#c9d1d9">(JSONL parity · Nested MCP JSON · Zero residual sweep)</text>
+
+    <line x1="24" y1="208" x2="876" y2="208" stroke="#21262d" stroke-width="1"/>
+
+    <text x="24" y="236" fill="#58a6ff" font-weight="700">$</text>
+    <text x="40" y="236" fill="#e6edf3">sessionveil verify session.veiled.jsonl --env-file .env</text>
+
+    <rect x="24" y="252" width="852" height="132" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="38" y="276" fill="#e6edf3" font-weight="700">Verify Target: session.veiled.jsonl (claude-jsonl)</text>
+    <text x="46" y="300" fill="#3fb950" font-weight="700">[PASS]</text>
+    <text x="104" y="300" fill="#c9d1d9">JSONL Record &amp; Line Parity: All 5/5 JSONL records parse cleanly</text>
+    <text x="46" y="322" fill="#3fb950" font-weight="700">[PASS]</text>
+    <text x="104" y="322" fill="#c9d1d9">Nested Tool &amp; MCP JSON Escaping: All inner AST payloads valid</text>
+    <text x="46" y="344" fill="#3fb950" font-weight="700">[PASS]</text>
+    <text x="104" y="344" fill="#c9d1d9">Zero Residual Secret Sweep (Raw + Escaped + URL): 0 occurrences</text>
+    <text x="46" y="366" fill="#3fb950" font-weight="700">[PASS]</text>
+    <text x="104" y="366" fill="#c9d1d9">Pattern &amp; Seed Audit: 0 unredacted findings (SV000–SV022)</text>
+
+    <line x1="24" y1="404" x2="876" y2="404" stroke="#21262d" stroke-width="1"/>
+
+    <text x="24" y="432" fill="#58a6ff" font-weight="700">$</text>
+    <text x="40" y="432" fill="#e6edf3">sessionveil scan ./eval-transcripts --format sarif --output sessionveil.sarif.json --fail-on high</text>
+    <text x="24" y="458" fill="#3fb950">✓</text>
+    <text x="42" y="458" fill="#c9d1d9">Secret-free SARIF 2.1.0 written  ·  100% offline  ·  Exit code: 0</text>
+  </g>
+</svg>

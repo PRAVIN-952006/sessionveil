@@ -2,7 +2,19 @@
 
 **Structure-preserving sanitizer and residual-leak verifier for AI coding-agent transcripts and MCP traces.**
 
+![SessionVeil terminal demo](assets/demo.svg)
+
 SessionVeil scrubs credentials, connection-string passwords, nested MCP tool arguments, private keys, auth headers, and local filesystem footprints from **Claude Code** (`.jsonl`), **OpenAI Codex CLI** (`rollout-*.jsonl`), **MCP / OpenTelemetry JSON traces**, and **Markdown chat logs**—without breaking JSONL schemas, nested tool-call escaping, or multi-turn debugging context.
+
+## How SessionVeil Compares
+
+| Capability | `SessionVeil` | Single-Pass Regex Scrubbers | Generic Git Secret Scanners |
+| :--- | :---: | :---: | :---: |
+| **Correlated prose echo redaction (Pass 2)** | Yes (session HMAC pseudonyms) | No (misses unkeyed prose echoes) | Detects only (no redaction) |
+| **Nested JSON-in-JSON MCP AST safety** | Yes (1:1 JSONL line parity) | Often breaks escaping | Not JSONL-aware |
+| **Independent post-scrub leak verifier** | Yes (`verify` + raw/escaped/URL sweep) | No | No |
+| **Local `.env` seed vault (`SV000`)** | Yes (in-memory only) | No | Partial |
+| **Secret-free SARIF 2.1.0 + Browser Workbench** | Yes (100% offline / client-side) | No | Varies |
 
 ---
 
